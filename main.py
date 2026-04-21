@@ -35,7 +35,8 @@ request_count = 0
 latencies = deque(maxlen=100)  # last 100 requests
 
 THRESHOLD = 0.5
-
+dummy = np.zeros((1, 3, 224, 224), dtype=np.float32)
+session.run(None, {input_name: dummy})
 
 def sigmoid(x):
     return 1 / (1 + np.exp(-x))
